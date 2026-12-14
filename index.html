@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дуб и Мастер — мебель ручной работы</title>
+<meta name="description" content="Мебельная мастерская: столы, стулья, тумбы и шкафы из массива дерева на заказ.">
+<style>
+:root{
+  --bg:#111317; --panel:#181b22; --panel-2:#20242e;
+  --text:#f4f1ea; --muted:#9ba0aa; --line:#2a2f3a;
+  --accent:#c9a227; --accent-2:#e0c158; --ok:#3ddc97; --err:#ff6b6b;
+  --shadow-soft:0 18px 40px rgba(0,0,0,.35); --shadow-card:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;width:100%}
+
+header{position:sticky;top:0;background:rgba(17,19,23,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:60}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px;gap:16px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.5px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;user-select:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#111317;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;transition:.2s;user-select:none}
+.nav-links a:hover{color:var(--text);background:var(--panel)}
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;transition:.2s;user-select:none;box-shadow:var(--shadow-card)}
+.cart-btn:hover{border-color:var(--accent);color:var(--accent)}
+.cart-count{background:var(--accent);color:#111317;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;padding:0 9px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.burger span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{padding:84px 0 64px;position:relative}
+.hero::before{content:"";position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,39,.16),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:18px;user-select:none}
+.hero-kicker::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+.hero h1{font-size:clamp(32px,4.8vw,54px);line-height:1.06;letter-spacing:-1.2px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:17px;max-width:500px;margin:20px 0 30px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:.2s;user-select:none}
+.btn.primary{background:var(--accent);color:#111317;box-shadow:0 12px 30px rgba(201,162,39,.22)}
+.btn.primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+.btn.ghost{border-color:var(--line);color:var(--text);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow-soft)}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-visual::after{content:"МАСТЕРСКАЯ · МОСКВА";position:absolute;left:20px;bottom:18px;font-size:11px;letter-spacing:2px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+
+section{padding:72px 0}
+h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.6px;margin-bottom:10px}
+h2 span{color:var(--accent)}
+.lead{color:var(--muted);max-width:640px;margin-bottom:36px;font-size:16px}
+
+.slider{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--panel);cursor:grab;user-select:none;touch-action:pan-y;box-shadow:var(--shadow-soft)}
+.slider:active{cursor:grabbing}
+.slides{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.slide{min-width:100%;aspect-ratio:16/8;position:relative;background:var(--panel-2);user-select:none}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.slide-info{position:absolute;left:0;right:0;bottom:0;padding:28px 32px;background:linear-gradient(180deg,transparent,rgba(10,12,16,.9));user-select:none;pointer-events:none}
+.slide-info .meta{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.slide-info h3{font-size:clamp(20px,2.4vw,28px);margin-bottom:4px}
+.slide-info p{color:var(--muted);font-size:14.5px;max-width:520px}
+.slider-dots{display:flex;justify-content:center;gap:8px;margin-top:16px;user-select:none}
+.slider-dots button{width:9px;height:9px;border-radius:50%;border:none;background:var(--line);cursor:pointer;padding:0;transition:.2s}
+.slider-dots button.active{background:var(--accent);width:26px;border-radius:999px}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tab{padding:12px 22px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font-weight:600;font-size:14.5px;font-family:inherit;transition:.2s;user-select:none}
+.tab:hover{color:var(--text);border-color:var(--accent)}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#111317}
+.tab-panel{display:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:var(--shadow-card)}
+.tab-panel.active{display:block;animation:fadeUp .35s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tab-panel p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.tab-panel p:last-child{margin-bottom:0}
+.tab-list{list-style:none;display:grid;gap:10px}
+.tab-list li{color:var(--muted);font-size:15px;display:flex;align-items:center;gap:12px}
+.tab-list li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:0 0 8px;transform:rotate(45deg)}
+
+.rail-wrap{position:relative}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 2px 18px;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;user-select:none}
+.rail::-webkit-scrollbar{display:none}
+.rail:active{cursor:grabbing}
+.rail-item{flex:0 0 300px;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s, border-color .25s, box-shadow .25s;display:flex;flex-direction:column;box-shadow:var(--shadow-card);user-select:none}
+.rail-item:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.rail-item .img{aspect-ratio:4/3;background:var(--panel-2) center/cover no-repeat;overflow:hidden}
+.rail-item .img img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.rail-item .body{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.rail-item .cat{font-size:11.5px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:4px}
+.rail-item h3{font-size:16.5px;margin-bottom:6px}
+.rail-item p{color:var(--muted);font-size:13.5px;margin-bottom:14px;flex:1}
+.rail-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:19px;font-weight:800}
+.add-btn{padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;user-select:none}
+.add-btn:hover{background:var(--accent);color:#111317}
+
+.quiz-wrap{max-width:720px;margin:0 auto}
+.quiz{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow-soft)}
+.quiz-progress{height:8px;border-radius:999px;background:var(--panel-2);overflow:hidden;margin-bottom:24px}
+.quiz-progress-fill{height:100%;width:33.33%;border-radius:999px;background:linear-gradient(90deg,#8a6d12,var(--accent));transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.quiz-step{display:none}
+.quiz-step.active{display:block;animation:fadeUp .3s ease}
+.quiz-step h3{font-size:20px;margin-bottom:6px}
+.quiz-step .hint{color:var(--muted);font-size:14px;margin-bottom:20px}
+.quiz-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.quiz-opt{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;font-family:inherit;text-align:left;font-size:15px;transition:.2s;user-select:none}
+.quiz-opt:hover{border-color:var(--accent)}
+.quiz-opt.active{border-color:var(--accent);background:rgba(201,162,39,.14);color:var(--accent)}
+.quiz-fields{display:grid;gap:14px;margin-bottom:20px}
+label{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
+input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:15px;transition:.2s}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,162,39,.14)}
+.quiz-nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.quiz-nav .btn{flex:1;min-width:140px}
+.quiz-msg{font-size:14px;text-align:center;margin-top:14px;display:none}
+.quiz-msg.ok{display:block;color:var(--ok)}
+.quiz-msg.err{display:block;color:var(--err)}
+.quiz-result{text-align:center;padding:10px 0}
+.quiz-result h3{font-size:22px;margin-bottom:8px}
+.quiz-result p{color:var(--muted);font-size:15px}
+
+footer{padding:40px 0;color:var(--muted);font-size:14px}
+.footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;transition:.2s}
+.footer-links a:hover{color:var(--accent)}
+
+.cart-overlay{position:fixed;inset:0;background:rgba(6,7,9,.55);backdrop-filter:blur(4px);z-index:100;opacity:0;visibility:hidden;transition:.3s}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:101;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.4)}
+.cart-panel.open{transform:none}
+.cart-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{font-size:18px}
+.cart-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.cart-close:hover{background:var(--accent);color:#111317}
+.cart-items{flex:1;overflow:auto;padding:16px 24px;display:grid;gap:14px;align-content:start}
+.cart-empty{color:var(--muted);font-size:14.5px;text-align:center;padding:40px 0}
+.cart-item{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cart-item:last-child{border-bottom:none;padding-bottom:0}
+.cart-item .thumb{width:56px;height:56px;border-radius:10px;background:var(--panel-2) center/cover no-repeat;flex:0 0 56px;overflow:hidden}
+.cart-item .thumb img{width:100%;height:100%;object-fit:cover}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info b{display:block;font-size:14px;line-height:1.3;margin-bottom:2px}
+.cart-item .info span{font-size:13px;color:var(--muted)}
+.cart-item .qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font-size:15px;line-height:1;transition:.2s}
+.qty button:hover{border-color:var(--accent);color:var(--accent)}
+.qty span{min-width:18px;text-align:center;font-size:14px;font-weight:700}
+.cart-foot{padding:20px 24px;border-top:1px solid var(--line);background:var(--bg)}
+.cart-total{display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:14px}
+.cart-total span{color:var(--accent)}
+.cart-foot .btn{width:100%}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-visual{aspect-ratio:16/10;max-height:420px}
+  .rail-item{flex:0 0 260px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .nav{height:60px}
+  .nav-links{
+    position:fixed;top:60px;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:4px;
+    background:var(--panel);border-bottom:1px solid var(--line);
+    padding:12px 16px 16px;z-index:59;
+    transform:translateY(-120%);opacity:0;visibility:hidden;
+    transition:transform .3s,opacity .3s,visibility .3s;
+  }
+  .nav-links.open{transform:none;opacity:1;visibility:visible}
+  .nav-links a{padding:12px 10px;font-size:15px}
+  .burger{display:flex}
+  .hero{padding:52px 0 44px}
+  .hero-actions{flex-direction:column}
+  .btn{width:100%}
+  .rail-item{flex:0 0 78vw}
+  section{padding:48px 0}
+  .tab-panel{padding:22px 18px}
+  .quiz{padding:22px 16px}
+  .quiz-options{grid-template-columns:1fr}
+  .quiz-nav{flex-direction:column-reverse}
+  .footer-inner{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .cart-panel{width:100%}
+  .cart-item .thumb{width:48px;height:48px;flex:0 0 48px}
+  .rail-item{flex:0 0 86vw}
+  .quiz-step h3{font-size:18px}
+  .hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark">Д</span>Дуб и Мастер</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#collections">Коллекции</a>
+      <a href="#about">О мастерской</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Корзина">Корзина <span class="cart-count" id="cartCount">0</span></button>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="hero-kicker">Мебель из массива · Москва</div>
+      <h1>Дерево, которое <em>служит десятилетия</em></h1>
+      <p>Своя мастерская, ручная работа, натуральные масла. Делаем столы, стулья, тумбы и шкафы — от эскиза до доставки.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#collections">Смотреть коллекции</a>
+        <a class="btn ghost" href="#catalog">Перейти в каталог</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <img src="img/hero.jpg" alt="Мастерская" onerror="this.style.display='none'">
+    </div>
+  </div>
+</section>
+
+<section id="collections" class="wrap">
+  <h2 class="reveal">Коллекции <span>сезона</span></h2>
+  <p class="lead reveal">Перетягивайте картинки мышью или свайпом — коллекции листаются вбок.</p>
+  <div class="reveal">
+    <div class="slider" id="slider">
+      <div class="slides" id="slides">
+        <div class="slide"><img src="img/col1.jpg" alt="Коллекция 1" onerror="this.style.opacity=0"><div class="slide-info"><div class="meta">Коллекция 01</div><h3>Скандинавский дуб</h3><p>Светлые столы и стулья из дуба с минималистичной геометрией.</p></div></div>
+        <div class="slide"><img src="img/col2.jpg" alt="Коллекция 2" onerror="this.style.opacity=0"><div class="slide-info"><div class="meta">Коллекция 02</div><h3>Тёмный орех</h3><p>Плотные фактуры, тёплые оттенки, мягкие формы для гостиной.</p></div></div>
+        <div class="slide"><img src="img/col3.jpg" alt="Коллекция 3" onerror="this.style.opacity=0"><div class="slide-info"><div class="meta">Коллекция 03</div><h3>Лофт и металл</h3><p>Сочетание дерева и чёрной стали — столы, стеллажи, тумбы.</p></div></div>
+        <div class="slide"><img src="img/col4.jpg" alt="Коллекция 4" onerror="this.style.opacity=0"><div class="slide-info"><div class="meta">Коллекция 04</div><h3>Японский минимализм</h3><p>Лаконичные формы, натуральные масла, отсутствие лишних деталей.</p></div></div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+</section>
+
+<section id="about" class="wrap">
+  <h2 class="reveal">О <span>мастерской</span></h2>
+  <p class="lead reveal">Переключайте вкладки — расскажем, как мы работаем.</p>
+  <div class="reveal">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-tab="t1">О мастерской</button>
+      <button class="tab" data-tab="t2">Материалы</button>
+      <button class="tab" data-tab="t3">Гарантия</button>
+    </div>
+    <div class="tab-panel active" id="t1">
+      <p>«Дуб и Мастер» — небольшая семейная мастерская в Москве. Мы не производим мебель на потоке: каждое изделие делается под конкретного заказчика с учётом размеров, цвета и материала.</p>
+      <p>В работе используем массив дуба, ясеня и бука, а также натуральные масла и воски — они безопасны для дома и подчёркивают текстуру дерева.</p>
+    </div>
+    <div class="tab-panel" id="t2">
+      <p>Основные материалы:</p>
+      <ul class="tab-list">
+        <li>Массив дуба — прочный и выразительный, тёплый оттенок</li>
+        <li>Ясень — светлый, с крупным рисунком</li>
+        <li>Бук — плотный, хорошо держит форму</li>
+        <li>Масла и воски Osmo, Biofa — безопасны для детей и животных</li>
+      </ul>
+    </div>
+    <div class="tab-panel" id="t3">
+      <p>Мы даём гарантию 3 года на все изделия и фурнитуру. Если что-то пойдёт не так — приедем, посмотрим и исправим.</p>
+      <p>Работаем по договору: в нём прописаны сроки, стоимость и этапы. Предоплата — 30%, остаток после приёмки.</p>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="wrap">
+  <h2 class="reveal">Каталог <span>изделий</span></h2>
+  <p class="lead reveal">Крутите колесо мыши над лентой или тяните её мышью/свайпом.</p>
+  <div class="rail-wrap reveal">
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap">
+  <h2 class="reveal">Собрать <span>заказ</span></h2>
+  <p class="lead reveal">Ответьте на 3 вопроса — пришлём расчёт в течение часа.</p>
+  <div class="quiz-wrap reveal">
+    <div class="quiz">
+      <div class="quiz-progress"><div class="quiz-progress-fill" id="quizFill"></div></div>
+      <div class="quiz-step active" data-step="1">
+        <h3>Шаг 1. Что нужно сделать?</h3>
+        <p class="hint">Выберите тип изделия.</p>
+        <div class="quiz-options" id="quizType">
+          <button class="quiz-opt" data-val="Стол">Стол</button>
+          <button class="quiz-opt" data-val="Стул / кресло">Стул / кресло</button>
+          <button class="quiz-opt" data-val="Тумба">Тумба</button>
+          <button class="quiz-opt" data-val="Шкаф">Шкаф</button>
+        </div>
+        <div class="quiz-nav"><button class="btn primary" id="quizNext1" disabled>Далее</button></div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <h3>Шаг 2. Когда нужно?</h3>
+        <p class="hint">Выберите срок — от него зависит план работ.</p>
+        <div class="quiz-options" id="quizDeadline">
+          <button class="quiz-opt" data-val="Срочно (до 2 недель)">Срочно (до 2 недель)</button>
+          <button class="quiz-opt" data-val="В течение месяца">В течение месяца</button>
+          <button class="quiz-opt" data-val="Не горит">Не горит</button>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn ghost" id="quizBack2">Назад</button>
+          <button class="btn primary" id="quizNext2" disabled>Далее</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="3">
+        <h3>Шаг 3. Куда прислать расчёт?</h3>
+        <p class="hint">Имя и телефон — чтобы ответить.</p>
+        <div class="quiz-fields">
+          <div><label>Имя *</label><input id="qName" placeholder="Как к вам обращаться"></div>
+          <div><label>Телефон *</label><input id="qPhone" type="tel" placeholder="+7 (999) 000-00-00"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn ghost" id="quizBack3">Назад</button>
+          <button class="btn primary" id="quizSubmit">Получить расчёт</button>
+        </div>
+        <div class="quiz-msg" id="quizMsg"></div>
+      </div>
+      <div class="quiz-step" data-step="4">
+        <div class="quiz-result"><h3>Спасибо! Заявка принята.</h3><p id="quizSummary"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 Дуб и Мастер · Москва</div>
+    <div class="footer-links">
+      <a href="https://t.me/qxifa" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://vk.com/pythn" target="_blank" rel="noopener">ВКонтакте</a>
+      <a href="mailto:valgerilya123a@mail.ru">Email</a>
+      <a href="https://spthelp.ru" target="_blank" rel="noopener">spthelp.ru</a>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="Корзина">
+  <div class="cart-head"><h3>Корзина</h3><button class="cart-close" id="cartClose" aria-label="Закрыть">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Итого</span><b id="cartTotal">0 ₽</b></div>
+    <button class="btn primary" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<script>
+/* БУРГЕР */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => { navLinks.classList.toggle('open'); burger.classList.toggle('open'); });
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.classList.remove('open'); burger.classList.remove('open'); }));
+
+/* СЛАЙДЕР */
+const slidesEl = document.getElementById('slides');
+const slideCount = slidesEl.children.length;
+let slideIndex = 0;
+const dotsEl = document.getElementById('sliderDots');
+for (let i = 0; i < slideCount; i++) {
+  const b = document.createElement('button');
+  b.addEventListener('click', () => goSlide(i));
+  dotsEl.appendChild(b);
+}
+function goSlide(i){
+  slideIndex = (i + slideCount) % slideCount;
+  slidesEl.style.transform = `translateX(-${slideIndex * 100}%)`;
+  [...dotsEl.children].forEach((d, idx) => d.classList.toggle('active', idx === slideIndex));
+}
+goSlide(0);
+
+const slider = document.getElementById('slider');
+let sDown = false, sStartX = 0;
+slider.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  sDown = true; sStartX = e.clientX;
+});
+slider.addEventListener('pointerup', e => {
+  if (!sDown) return; sDown = false;
+  const dx = e.clientX - sStartX;
+  if (Math.abs(dx) > 40) goSlide(slideIndex + (dx < 0 ? 1 : -1));
+});
+slider.addEventListener('pointercancel', () => { sDown = false; });
+slider.addEventListener('pointerleave', () => { sDown = false; });
+slider.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    e.preventDefault();
+    if (e.deltaX > 20) goSlide(slideIndex + 1);
+    else if (e.deltaX < -20) goSlide(slideIndex - 1);
+  }
+}, {passive:false});
+
+/* ВКЛАДКИ */
+document.getElementById('tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(tab.dataset.tab).classList.add('active');
+});
+
+/* ТОВАРЫ */
+const PRODUCTS = [
+  {id:1, cat:"Столы",  title:"Обеденный стол «Дуб-180»", desc:"Массив дуба, масло-воск. 180×90×75 см.", price:42000, img:"img/tovar1.jpg"},
+  {id:2, cat:"Столы",  title:"Журнальный стол «Ясень»",  desc:"Ясень, круглая столешница 80 см.", price:18500, img:"img/tovar2.jpg"},
+  {id:3, cat:"Стулья", title:"Стул «Вена»",               desc:"Бук, мягкое сиденье из льна.", price:9200, img:"img/tovar3.jpg"},
+  {id:4, cat:"Тумбы",  title:"Тумба «Лофт»",              desc:"Дуб, 2 ящика на доводчиках.", price:24000, img:"img/tovar4.jpg"},
+  {id:5, cat:"Шкафы",  title:"Шкаф «Библиотека»",         desc:"Ясень, 5 полок, 200×90×40 см.", price:68000, img:"img/tovar5.jpg"},
+  {id:6, cat:"Стулья", title:"Кресло «Мастер»",           desc:"Дуб, обивка из плотной ткани.", price:31000, img:"img/tovar6.jpg"}
+];
+const rail = document.getElementById('rail');
+PRODUCTS.forEach(p => {
+  const el = document.createElement('article');
+  el.className = 'rail-item';
+  el.innerHTML = `
+    <div class="img"><img src="${p.img}" alt="${p.title}" onerror="this.style.opacity=0"></div>
+    <div class="body">
+      <div class="cat">${p.cat}</div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="rail-foot">
+        <div class="price">${p.price.toLocaleString('ru-RU')} ₽</div>
+        <button class="add-btn" data-id="${p.id}">В корзину</button>
+      </div>
+    </div>`;
+  rail.appendChild(el);
+});
+
+rail.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    e.preventDefault();
+    rail.scrollBy({ left: e.deltaY, behavior: 'auto' });
+  }
+}, {passive:false});
+
+let rDown = false, rStartX = 0, rStartScroll = 0, rMoved = false;
+rail.addEventListener('mousedown', e => {
+  if (e.target.closest('.add-btn')) return;
+  rDown = true; rMoved = false;
+  rStartX = e.clientX; rStartScroll = rail.scrollLeft;
+  rail.style.cursor = 'grabbing';
+});
+window.addEventListener('mousemove', e => {
+  if (!rDown) return;
+  const dx = e.clientX - rStartX;
+  if (Math.abs(dx) > 3) rMoved = true;
+  rail.scrollLeft = rStartScroll - dx;
+});
+window.addEventListener('mouseup', () => {
+  if (!rDown) return;
+  rDown = false; rail.style.cursor = '';
+});
+rail.addEventListener('click', e => {
+  if (rMoved) { e.preventDefault(); e.stopPropagation(); rMoved = false; }
+}, true);
+
+/* КОРЗИНА */
+const cart = [];
+const cartBtn = document.getElementById('cartBtn');
+const cartCount = document.getElementById('cartCount');
+const cartPanel = document.getElementById('cartPanel');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+function openCart(){ cartPanel.classList.add('open'); cartOverlay.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ cartPanel.classList.remove('open'); cartOverlay.classList.remove('open'); document.body.style.overflow=''; }
+cartBtn.addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+
+rail.addEventListener('click', e => {
+  const btn = e.target.closest('.add-btn');
+  if (!btn) return;
+  const id = +btn.dataset.id;
+  const item = cart.find(i => i.id === id);
+  if (item) item.qty++; else cart.push({id, qty:1});
+  renderCart(); openCart();
+});
+function renderCart(){
+  cartCount.textContent = cart.reduce((s,i) => s + i.qty, 0);
+  if (!cart.length) { cartItems.innerHTML = '<div class="cart-empty">Корзина пуста. Добавьте товары из каталога.</div>'; cartTotal.textContent = '0 ₽'; return; }
+  cartItems.innerHTML = '';
+  let total = 0;
+  cart.forEach(item => {
+    const p = PRODUCTS.find(x => x.id === item.id);
+    const sum = p.price * item.qty; total += sum;
+    const el = document.createElement('div');
+    el.className = 'cart-item';
+    el.innerHTML = `
+      <div class="thumb"><img src="${p.img}" alt="" onerror="this.style.opacity=0"></div>
+      <div class="info"><b>${p.title}</b><span>${sum.toLocaleString('ru-RU')} ₽</span></div>
+      <div class="qty"><button data-act="minus" data-id="${p.id}">−</button><span>${item.qty}</span><button data-act="plus" data-id="${p.id}">+</button></div>`;
+    cartItems.appendChild(el);
+  });
+  cartTotal.textContent = total.toLocaleString('ru-RU') + ' ₽';
+}
+cartItems.addEventListener('click', e => {
+  const btn = e.target.closest('.qty button');
+  if (!btn) return;
+  const id = +btn.dataset.id, act = btn.dataset.act;
+  const idx = cart.findIndex(i => i.id === id);
+  if (idx === -1) return;
+  if (act === 'plus') cart[idx].qty++;
+  if (act === 'minus') { cart[idx].qty--; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+  renderCart();
+});
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  alert('Заказ оформлен (демо). Сумма: ' + cartTotal.textContent);
+  cart.length = 0; renderCart(); closeCart();
+});
+renderCart();
+
+/* КВИЗ */
+const quizFill = document.getElementById('quizFill');
+const quizSteps = document.querySelectorAll('.quiz-step');
+const quizState = { type: '', deadline: '' };
+function showStep(n){
+  quizSteps.forEach(s => s.classList.toggle('active', +s.dataset.step === n));
+  quizFill.style.width = (n >= 4 ? 100 : n * 33.33) + '%';
+}
+const quizType = document.getElementById('quizType');
+const quizNext1 = document.getElementById('quizNext1');
+quizType.addEventListener('click', e => {
+  const b = e.target.closest('.quiz-opt');
+  if (!b) return;
+  quizType.querySelectorAll('.quiz-opt').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  quizState.type = b.dataset.val;
+  quizNext1.disabled = false;
+});
+quizNext1.addEventListener('click', () => showStep(2));
+const quizDeadline = document.getElementById('quizDeadline');
+const quizNext2 = document.getElementById('quizNext2');
+quizDeadline.addEventListener('click', e => {
+  const b = e.target.closest('.quiz-opt');
+  if (!b) return;
+  quizDeadline.querySelectorAll('.quiz-opt').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  quizState.deadline = b.dataset.val;
+  quizNext2.disabled = false;
+});
+document.getElementById('quizBack2').addEventListener('click', () => showStep(1));
+quizNext2.addEventListener('click', () => showStep(3));
+document.getElementById('quizBack3').addEventListener('click', () => showStep(2));
+const qPhone = document.getElementById('qPhone');
+qPhone.addEventListener('input', () => {
+  let d = qPhone.value.replace(/\D/g, '');
+  if (d.startsWith('8')) d = '7' + d.slice(1);
+  if (!d.startsWith('7')) d = '7' + d;
+  d = d.slice(0, 11);
+  const p = d.slice(1);
+  let res = '+7';
+  if (p.length > 0) res += ' (' + p.slice(0, 3);
+  if (p.length >= 3) res += ')';
+  if (p.length > 3) res += ' ' + p.slice(3, 6);
+  if (p.length > 6) res += '-' + p.slice(6, 8);
+  if (p.length > 8) res += '-' + p.slice(8, 10);
+  qPhone.value = res;
+});
+const quizMsg = document.getElementById('quizMsg');
+document.getElementById('quizSubmit').addEventListener('click', () => {
+  const name = document.getElementById('qName').value.trim();
+  const phone = qPhone.value.trim();
+  quizMsg.className = 'quiz-msg'; quizMsg.textContent = '';
+  if (!name || !phone) { quizMsg.className = 'quiz-msg err'; quizMsg.textContent = 'Заполните имя и телефон.'; return; }
+  document.getElementById('quizSummary').textContent = `Изделие: ${quizState.type}. Срок: ${quizState.deadline}. Имя: ${name}. Телефон: ${phone}.`;
+  showStep(4);
+});
+
+/* REVEAL */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
